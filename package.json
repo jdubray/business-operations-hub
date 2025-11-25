@@ -1,0 +1,52 @@
+{
+  "name": "excise-tax-filing",
+  "version": "1.0.0",
+  "description": "Business Operations Hub - Desktop app for managing delivery platform data and tax filing",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "dev": "concurrently \"npm run server\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.businessops.hub",
+    "productName": "Business Operations Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "public/**/*",
+      "utils/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "service-account.json",
+        "to": "service-account.json"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "googleapis": "^126.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^39.2.3",
+    "electron-builder": "^24.9.1",
+    "wait-on": "^7.2.0"
+  }
+}

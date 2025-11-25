@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Operations Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Business Operations Hub</h1>
+        </header>
+
+        <!-- Main Split Pane Container -->
+        <main class="split-pane-container">
+            <!-- Left Pane: Portal Viewer -->
+            <section class="pane pane-left" id="portal-pane">
+                <div class="portal-controls">
+                    <div class="url-bar">
+                        <button id="portal-back" class="nav-btn" title="Back" disabled>←</button>
+                        <button id="portal-forward" class="nav-btn" title="Forward" disabled>→</button>
+                        <button id="portal-refresh" class="nav-btn" title="Refresh">⟳</button>
+                        <input type="text" id="portal-url" placeholder="Enter URL (e.g., https://merchant.doordash.com)">
+                        <button id="portal-go">Go</button>
+                        <button id="portal-open-external" title="Open in new tab">↗</button>
+                    </div>
+                    <div class="bookmarks-bar" id="bookmarks-bar">
+                        <!-- Bookmarks populated by JS -->
+                    </div>
+                    <button id="add-bookmark-btn" class="add-bookmark-btn" title="Add current URL as bookmark">+ Add Bookmark</button>
+                </div>
+                <div class="portal-frame-container">
+                    <!-- Webview for Electron, iframe fallback for browser -->
+                    <webview id="portal-webview" class="hidden" partition="persist:portal"></webview>
+                    <iframe id="portal-frame" class="hidden" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+                    <div id="portal-fallback" class="portal-fallback hidden">
+                        <div class="fallback-content">
+                            <h3>Site cannot be embedded</h3>
+                            <p>This website blocks iframe embedding for security reasons.</p>
+                            <button id="fallback-open-btn" class="fallback-btn">Open in New Tab</button>
+                            <p class="fallback-hint">Tip: Copy data from the external tab and paste it in the feature panel.</p>
+                        </div>
+                    </div>
+                    <div id="portal-placeholder" class="portal-placeholder">
+                        <div class="placeholder-content">
+                            <h3>Portal Viewer</h3>
+                            <p>Enter a URL above or click a bookmark to load a merchant portal.</p>
+                            <p class="placeholder-hint" id="portal-mode-hint">Note: Some sites may not load due to security restrictions.</p>
+                        </div>
+                    </div>
+                    <div id="portal-loading" class="portal-loading hidden">
+                        <div class="loading-spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resizable Divider -->
+            <div class="pane-divider" id="pane-divider"></div>
+
+            <!-- Right Pane: Feature Panel -->
+            <section class="pane pane-right" id="feature-pane">
+                <div class="feature-header">
+                    <label for="feature-select">Feature:</label>
+                    <select id="feature-select">
+                        <!-- Populated dynamically by FeatureRegistry -->
+                    </select>
+                </div>
+
+                <!-- Feature Content Container - Populated by FeatureRegistry -->
+                <div class="feature-content" id="feature-content">
+                    <!-- Feature modules render here dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Bookmark Modal -->
+    <div id="bookmark-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add Bookmark</h3>
+            <div class="modal-field">
+                <label for="bookmark-name">Name:</label>
+                <input type="text" id="bookmark-name" placeholder="e.g., DoorDash">
+            </div>
+            <div class="modal-field">
+                <label for="bookmark-url">URL:</label>
+                <input type="text" id="bookmark-url" placeholder="https://...">
+            </div>
+            <div class="modal-actions">
+                <button id="bookmark-cancel" class="modal-btn-secondary">Cancel</button>
+                <button id="bookmark-save" class="modal-btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="features/feature-registry.js"></script>
+
+    <!-- Feature Modules (add new features here) -->
+    <script src="features/tax-filing/tax-filing.js"></script>
+    <script src="features/feature-generator/feature-generator.js"></script>
+
+    <script src="features/time-tracking/time-tracking.js"></script>
+
+    <!-- Main Application -->
+    <script src="app.js"></script>
+</body>
+</html>
